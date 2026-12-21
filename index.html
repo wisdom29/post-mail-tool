@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>工作自動化 01 - 中華郵政介接發信</title>
+  <style>
+    body {
+      font-family: "Microsoft JhengHei", "Segoe UI", sans-serif;
+      background-color: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #ffffff;
+      padding: 28px 32px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      max-width: 420px;
+    }
+    h2 {
+      margin-top: 0;
+      margin-bottom: 18px;
+      color: #006633;
+      font-size: 20px;
+      border-bottom: 2px solid #006633;
+      padding-bottom: 8px;
+    }
+    label {
+      display: block;
+      margin-top: 14px;
+      font-weight: bold;
+      color: #333;
+      font-size: 14px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 15px;
+    }
+    input:focus {
+      outline: none;
+      border-color: #006633;
+    }
+    button {
+      margin-top: 22px;
+      width: 100%;
+      padding: 12px;
+      background-color: #006633;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #004d26;
+    }
+    .hint {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #666;
+      line-height: 1.5;
+    }
+    .preview {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #888;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>工作自動化 01：介接測試通知</h2>
+
+    <label for="toEmail">收件者 Email</label>
+    <input type="email" id="toEmail" value="vendor@company.com.tw" placeholder="例如：vendor@company.com.tw">
+
+    <label for="surname">收件者姓氏</label>
+    <input type="text" id="surname" value="賴" placeholder="例如：賴">
+
+    <button type="button" onclick="launchPostMail()">開啟公司 Outlook 並帶入資料</button>
+
+    <div class="hint">
+      點擊後將透過 <code>postmail://</code> 呼叫本機程式，自動填入主旨、測試單號表格與兩個附件。
+    </div>
+    <div class="preview" id="urlPreview"></div>
+  </div>
+
+  <script>
+    function launchPostMail() {
+      const to = document.getElementById("toEmail").value.trim();
+      const name = document.getElementById("surname").value.trim();
+
+      if (!to) {
+        alert("請先輸入收件者 Email！");
+        document.getElementById("toEmail").focus();
+        return;
+      }
+
+      const url = `postmail://run?to=${encodeURIComponent(to)}&name=${encodeURIComponent(name)}`;
+      document.getElementById("urlPreview").textContent = "已觸發：" + url;
+
+      // 觸發本機自訂協定
+      window.location.href = url;
+    }
+  </script>
+</body>
+</html>
